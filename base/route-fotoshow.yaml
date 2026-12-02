@@ -1,0 +1,25 @@
+---
+
+kind: Route
+apiVersion: route.openshift.io/v1
+metadata:
+  name: fotoshow
+  namespace: sfe-por-test
+  labels:
+    app: fotoshow
+    app.kubernetes.io/component: fotoshow
+    app.kubernetes.io/instance: fotoshow
+    app.kubernetes.io/name: fotoshow
+  annotations:
+spec:
+  host: fotoshow-sfe-por-test.apps.inholland-minor.openshift.eu
+  to:
+    kind: Service
+    name: fotoshow
+    weight: 100
+  port:
+    targetPort: 18181-tcp
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
+  wildcardPolicy: None
